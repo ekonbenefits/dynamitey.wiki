@@ -1,5 +1,6 @@
+##Change Log:
 
-# Dynamitey 0.8.0.5 #
+### Dynamitey 0.8.0.5
 
   * Tupler class to dynamically manipulate tuples
   * `<<` can left pipe into curried functions
@@ -7,12 +8,14 @@
   * DynamicObjects.BaseObject has IServiceProvider for ImpromptuInterface integration
   * Removed Obsolete methods
 
-# Core 6.1.4 / MVVM 4.0.11 / FSharp 1.2.11 #
+## ImpromptuInterface History:
+
+### Core 6.1.4 / MVVM 4.0.11 / FSharp 1.2.11 
   * _Core_:  Fix for null comparison bug in `ActLike` proxy
   * _Core_:  Better proxy handling of generics
   * _Core_:  Extension Method to Instance Method Proxy
   * _Core_:  `UseNamedArgument` can be applied at interface level -Thanks @fearthecowboy!
-# Core 6.0.6 / MVVM 4.0.6-beta / FSharp 1.2.6 #
+### Core 6.0.6 / MVVM 4.0.6-beta / FSharp 1.2.6 
   * _Core_:  Strong Named (but not secret in Repository)
   * _Core_: Recursive Interfaces when using `ActLIke`
   * _Core_: `FluentRegex`
@@ -27,21 +30,21 @@
   * _MVVM_: Updated configuring property dependencies to use Setup fluent property
   * _FSharp_: Strong Named (but not secret in Repository)
 
-# Core 5.6.7 # 
+### Core 5.6.7 
   * Simplified Dynamic `ActLike` Syntax
   * Fixed bug involving subsequent named argument invoke calls forgeting argument names
-# Core 5.6.6 # 
+### Core 5.6.6
   * Improved Com interop
-# Core 5.6.4 # 
+### Core 5.6.4
   * Fixed recursive bug with type coercion of !ImpromptuDictionary & !ImpromptuGet
-# FSharp 1.1.0 #
+### FSharp 1.1.0
   * `>?>` operator for dynamically calling implicit operator
   * `>>?>>` operator for dynamically calling explicit operator
   * `dynAddAssign(obj)?Event<-EventHandler` operator for dynamically adding events
   * `dynSubtractAssign(obj)?Event<-EventHandler` operator for dynamically removing events
   * `dynArg(objArg)?Name` syntax for pairing argument names when dynamically invoking
 
-# Core 5.6.2 / MVVM 3.6.2 / FSharp 1.0.2 #
+### Core 5.6.2 / MVVM 3.6.2 / FSharp 1.0.2
   * _Core_: can cast type to `StaticContext` to late bind static methods
   * _Core_: interface proxy hides implementation methods with separate interface
   * _Core_: fixed large number of arguments bug (>15)
@@ -52,10 +55,10 @@
   * _FSharp_: Dynamic operator implementation
   * _FSharp_: `!?` prefix operator allows direct invoke of delegates/objects dynamically
 
-# Core 5.5.8 #
+### Core 5.5.8
   * Small curry bugs with currying instance and static methods.
   * Mono runtime & compiler fixes for currying.
-# Core 5.5.6 / MVVM 3.5.6#
+### Core 5.5.6 / MVVM 3.5.6
   * _Core_: [UsageCurry Function & Method Currying/Partial Apply] with Impromptu.Curry
   * _Core_: Impromptu.Invoke(!CallSite,...) is now Impromptu.!InvokeCallSite(!CallSite,..) old name marked as obsolete.
   * _Core_: Impromptu.Invoke(target,...) allows for dynamic invocation of delegates and dynamic objects.
@@ -68,17 +71,17 @@
   * _Core_: !PropertyNotifyChanged more efficient 
   * _Core_: !ImpromptuFactory can now create via method call with constructor args.
   * _MVVM_: new experimental window factory
-# Core 5.1.1 / MVVM 3.1.1#
+### Core 5.1.1 / MVVM 3.1.1
   * _Core_: Fixed bug that wouldn't allow context parameter for really late binding to be just a plain Type object
   * _Core_: Improved proxy generation to include attributes used by  dynamic invocation to resolve overloads
   * _MVVM_: Added a Property-!ToString proxy object
-# Core 5.0.4 / MVVM 3.0.4#
+### Core 5.0.4 / MVVM 3.0.4
   * _Core_: Fixed invocation issue with delegates that have out parameters in `ImpromptuDictionary`
   * _Core_: Fixed Issue with `InvokeConstructor` on Mono
   * _Core_: Improved Invoke methods performance by a factor of 2.
   * _Core_: Added a convenience factory method for `CacheableInvocation` the uses `CallInfo`
   * _Core_: Added equals/hashcode methods to `CacheableInvocation`
-# Core 5.0.3 / MVVM 3.0.3#
+### Core 5.0.3 / MVVM 3.0.3
   * _Core_: Added missing event support for `ActLike`
   * _Core_: Added `Impromptu.InvokeIsEvent`, `Impromptu.InvokeAddAssign` and `InvokeSubtractAssign`
   * _Core_: Added `ImpromptuPropertyDescriptor` for Dynamic `PropertyDescriptor` and `ImpromptuList` implements`ITypedList`
@@ -89,7 +92,7 @@
   * _MVVM_: Added `ViewModel` specific `PropertyChange` subscription Syntax
   * _MVVM_: `ImpromptuBindingList` supports `DataGrid` `AutoColumns`
   * _All_: Added Public [http://www.symbolsource.org/Public/Home/VisualStudio symbol/source server debugging support]
-# Core 4.0.7 / MVVM 2.0.7#
+### Core 4.0.7 / MVVM 2.0.7###
   * _Core_: `ActLike` Proxies and most dynamic classes now serializable.
   * _Core_: Added `ImpromptuForwarder` base class
   * _Core_: Added `ImpromptuRecorder` dynamic class
@@ -103,7 +106,7 @@
   * _mvvm_: Dependancies property on `ImpromptuViewModel` that allows linking properties on dependent properties. 
   * _mvvm_: `ImpromptuToString<TTarget>` proxy class allows replacing of `ToString` method so that you can bind model objects to view items.
 
-# Core 3.1 / MVVM 1.09 #
+### Core 3.1 / MVVM 1.09 ###
   * _Core:_ Added prototype object initialization syntax based on [http://weblogs.asp.net/bleroy/archive/2010/08/18/clay-malleable-c-dynamic-objects-part-2.aspx Clay]. `dynamic New # Impromptu.Builder();` 99% Compatible with Clay initialization syntax but resulting prototype object is `ImpromptuDictionary` which is *100x faster* than Clay.
   * _Core:_ `dynamic New # Impromptu.Builder<T>();` gives basic initialization syntax to work on any object, including `ExpandoObject` which is less compatible with Clay syntax but *500x faster* than Clay, or even clay objects themselves which can be [http://code.google.com/p/impromptu-interface/source/browse/UnitTestImpromptuInterface/ClayTest.cs#70 100% compatible] 
   * _Core:_ Better Support for Xaml Binding for `ImpromptuDictionary`
@@ -112,7 +115,7 @@
   * _MVVM:_ `ImpromptuViewModel` Dynamically does work necessary for binding properties and commands that normally requires lots of boilerplate.
   * _MVVM:_ `ImpromptuRelayCommand` extreme late binding relay command.
 
-# 3.0 #
+### 3.0 ###
   * Silverlight passes all unit tests
   * `ImpromptuDictionary` will also act like a dynamic proxy for any `IDictionary<string,object>` including nested `IDictionary<string,object>`
   * Added `ImpromptuGet` dynamic proxy that only exposes getters including Funcs as methods (works with anonymous objects).
@@ -120,7 +123,7 @@
   * All `Impromtu.Invoke` functions leveraging the DLR run faster than reflection in Microsoft.net & Silverlight
   * Added readable convenience syntax for inline lambdas `Return<T>.Arguments<T1,..>((T1,..)#> code)` and `ReturnVoid.Arguments<T1,..>((T1,..)#> code)`
 
-# 2.x #
+### 2.x ###
 Added functions to extremely late binding calls.
   * ```var result # Impromptu.InvokeMember(target, "name", arg1,...);```
   * ```Impromptu.InvokeMemberAction(target, "name",  arg1,...);```
@@ -128,7 +131,7 @@ Added functions to extremely late binding calls.
   * ```Impromptu.InvokeSet(target, "name", value);```
 These calls can be used on static or dynamic objects.
 
-# 1.x #
+### 1.x ###
   * Basic Functionality of `ActLike<Interface>()`
 Plus some primitive base classes when using `ImpromptuInterface.Dynamic;`
   * `ImpromptuObject` --Similar to `DynamicObject` but the expected static return type from the wrapped interface can be queried.
