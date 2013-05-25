@@ -1,4 +1,6 @@
-# Dynamitey 0.8.0.5
+
+# Dynamitey 0.8.0.5 #
+
   * Tupler class to dynamically manipulate tuples
   * `<<` can left pipe into curried functions
   * PCL compatible
