@@ -1,3 +1,10 @@
+# Dynamitey 0.8.0.5
+  * Tupler class to dynamically manipulate tuples
+  * `<<` can left pipe into curried functions
+  * PCL compatible
+  * DynamicObjects.BaseObject has IServiceProvider for ImpromptuInterface integration
+  * Removed Obsolete methods
+
 # Core 6.1.4 / MVVM 4.0.11 / FSharp 1.2.11 #
   * _Core_:  Fix for null comparison bug in `ActLike` proxy
   * _Core_:  Better proxy handling of generics
