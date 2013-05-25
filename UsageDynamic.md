@@ -1,4 +1,3 @@
-
 ### `DynamicObjects.BaseObject` ###
 
 Subclass of `DynamicObject` but adds methods so that expected static return type from the wrapped interface can be queried.
@@ -18,7 +17,7 @@ Abstract class forwards methods/properties/indexers to Target.  Subclass to do e
 ### `DynamicObjects.LateType` ###
 
 Proxy that wraps static methods as instance methods, including the constructor using `@new`.
-
+See [[LateType]]
 
 ### `DynamicObjects.Get` ###
 
