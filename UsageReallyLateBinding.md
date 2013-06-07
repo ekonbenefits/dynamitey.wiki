@@ -4,7 +4,7 @@ Really late binding is describing calling a member when you only know the name a
 
 Dynamitey has several static methods for simplifying and efficiently doing really late binding using the dlr on any type of object static or dynamic. (on static objects it invokes faster or equal to reflection depending on the action).
 
-_Note: references to relative speed of relate to .NET 4.0 and Silverlight 4.0 using ImpromptuInterface from which this code is based and not Mono, either Mono's dynamic binding runs slower or maybe Mono's reflection runs faster, I'm not sure I haven't gotten code profiling to work yet on Mono 2.10 to see what's the issue_
+_Note: references to relative speed of relate to .NET 4.5, older versions tested higher relative performance, but something was artificially slowing down reflection, now everything is equal or faster, but if you are interested in performance rather than just supporting reflection of dynamic objects, look into Open Source Projects [FasterReflect](https://fasterflect.codeplex.com/) or [Fast-Member](https://code.google.com/p/fast-member/) instead.
 
 #Basic#
 
@@ -31,7 +31,7 @@ Example:
 
 Given a type invoke constructor with args. 
 
-  * _Speed:_ **5x** faster than `Activator.CreateInstance(Type type, params object[] args)`
+  * _Speed:_ **2x** faster than `Activator.CreateInstance(Type type, params object[] args)`
 
 Example:
 ```
@@ -44,8 +44,6 @@ Example:
  
 Given a target and a property name get the value.
 
-  * _Speed:_  **4x** faster than reflection.
-
 Example:
 ```
     var variable = Dynamic.InvokeGet(target, "InputEncoding");
@@ -56,8 +54,6 @@ Example:
 ### `dynamic InvokeSet(object target, String_Or_InvokeMemberName name, object value)` ###
 
 Given a target and a property name set the value. returns value.
-
-  * _Speed:_ **3x** faster than reflection.
 
 Example:
 ```
@@ -93,8 +89,6 @@ Example:
 
 Given a target and a method name, call it and return the result.
 
-  * _Speed:_ **2x** faster than reflection.
-
 Example:
 ```
   var relUri = Dynamic.InvokeMember(baseUri, "MakeRelativeUri", absUri);
@@ -106,8 +100,6 @@ Example:
 
 Given a target and a method name of a method that returns void, call it. 
 
-  * _Speed:_ **4x** faster than reflection.
-
 Example:
 ```
    Dynamic.InvokeMemberAction(list, "Reverse")
@@ -116,7 +108,7 @@ Example:
 ```
 
 ### `dynamic Invoke(object target, params object[] args)`###
-(>= Core v5.5) Given a target (delegate or invoke-able dynamic object) invokes it. Will not be as fast as `FastDynamicInvoke` off of the delegate, but more flexible in that it can use dynamic named arguments and invoke dynamic objects.
+Given a target (delegate or invoke-able dynamic object) invokes it. Will not be as fast as `FastDynamicInvoke` off of the delegate, but more flexible in that it can use dynamic named arguments and invoke dynamic objects.
 
 Example:
 ```
@@ -136,7 +128,7 @@ Example:
 ```
 
 ### `dynamic InvokeGetChain(object target, string propertyChain)` ###
-(>= Core v5.5) Works like `InvokeGet` however, allows you to pass in a chain of properties (`"Prop.NestedProp.NestedNestProp"`) and get the final result.
+Works like `InvokeGet` however, allows you to pass in a chain of properties (`"Prop.NestedProp.NestedNestProp"`) and get the final result.
 
 Example:
 ```
@@ -201,7 +193,7 @@ There is a syntax for adding generic argument type parameters when you need to s
 
 By `using Dynamitey` you get an extension method on `Delegate`, `object FastDynamicInvoke(this Delegate del, params object[] args)` this works exactly like the built in method `DynamicInvoke` except it uses the DLR for a dramatic speed increase.
 
-  * _Speed:_ *Over 20x!!!!* faster than `DynamicInvoke`.
+  * _Speed:_ *3-5x* faster than `DynamicInvoke`.
 
 ##Really Late binding arguments with ref/out arguments etc.##
 
@@ -265,10 +257,10 @@ Numbers are  performance relative to Reflection:
 
 | Invocation Kind | **Invocation** | **CacheableInvocation** |
 |--- | --- | ---|
-| Get |  4x  | 13x |
-| Set  | 3x  | 15x |
-| Constructor `*`  | 5x | 11x |
-| InvokeMember | 2x | 6x |
-| InvokeAction | 4x | 19x |
+| Get |  1x  | 2.2x |
+| Set  | 1x  | 3x |
+| Constructor `*`  | 2x | 4x |
+| InvokeMember | 1x | 2x |
+| InvokeAction | 1x | 1.7x |
 
 `*` Note that this refers to a constructor with arguments, if there are no arguments reflection is faster. However, impromptu is still faster for constructors that actually have arguments but are optional and then invoked without any.
