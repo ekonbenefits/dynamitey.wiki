@@ -1,5 +1,13 @@
 ##Change Log:
 
+### Dynamitey 1.0.2.0
+  * Tupler class optimized (2-5x faster than FSharp.Reflection)
+  * .NET 4.0 support back!!
+  * added Win Phone 8 Target
+  * Invocation optimizations
+  * API Docs
+  * Assembly parameter added to LateType constructor for convenience.
+
 ### Dynamitey 0.8.0.5
 
   * Tupler class to dynamically manipulate tuples
