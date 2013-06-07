@@ -4,7 +4,7 @@ Really late binding is describing calling a member when you only know the name a
 
 Dynamitey has several static methods for simplifying and efficiently doing really late binding using the dlr on any type of object static or dynamic. (on static objects it invokes faster or equal to reflection depending on the action).
 
-_Note: references to relative speed of relate to .NET 4.5, older versions tested higher relative performance, but something was artificially slowing down reflection, now everything is equal or faster, but if you are interested in performance rather than just supporting reflection of dynamic objects, look into Open Source Projects [FasterReflect](https://fasterflect.codeplex.com/) or [Fast-Member](https://code.google.com/p/fast-member/) instead.
+_Note: references to relative speed of relate to .NET 4.5, older versions tested higher relative performance, but something was artificially slowing down reflection, now everything is equal or faster, but if you are interested in performance rather than just supporting reflection of dynamic objects, look into Open Source Projects [FasterReflect](https://fasterflect.codeplex.com/) or [Fast-Member](https://code.google.com/p/fast-member/) instead._
 
 #Basic#
 
