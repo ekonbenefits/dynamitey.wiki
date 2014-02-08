@@ -8,20 +8,20 @@ _Note: references to relative speed of relate to .NET 4.5, older versions tested
 
 #Basic#
 
-### `dynamic InvokeConvert(object target, Type type, bool explict =false)` ###
+### `dynamic InvokeConvert(object target, Type type, bool explicit =false)` ###
 
 Given a target implicitly or explicitly convert to type.
 
 Example:
 ```
-    var variable =Dynamic.InvokeConvert(target, tyepof(int));
+    var variable =Dynamic.InvokeConvert(target, typeof(int));
     //Language Equivalent
     int variable = target;
 ```
 
 Example:
 ```
-   var variable =Dynamic.InvokeConvert(target, tyepof(int),explicit:true);
+   var variable =Dynamic.InvokeConvert(target, typeof(int), explicit:true);
    //Language Equivalent
    var variable =(int)target;
 ```
@@ -35,9 +35,9 @@ Given a type invoke constructor with args.
 
 Example:
 ```
-    var variable = Dynamic.InvokeConstructor(typeof(DateTime),2012,1,1);
+    var variable = Dynamic.InvokeConstructor(typeof(DateTime), 2012, 1, 1);
     //Language Equivalent
-    var variable = new DateTime(2012,1,1);
+    var variable = new DateTime(2012, 1, 1);
 ```
 
 ### `dynamic Dynamic.InvokeGet(object target, String_Or_InvokeMemberName name)` ###
@@ -57,7 +57,7 @@ Given a target and a property name set the value. returns value.
 
 Example:
 ```
-    Dynamic.InvokeSet(target,"InputEncoding",Encoding.ASCII);
+    Dynamic.InvokeSet(target, "InputEncoding", Encoding.ASCII);
     //Language Equivalent
     target.InputEncoding = Encoding.ASCII;
 ```
