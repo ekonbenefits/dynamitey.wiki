@@ -13,14 +13,14 @@ _Note: references to relative speed of relate to .NET 4.5, older versions tested
 Given a target implicitly or explicitly convert to type.
 
 Example:
-```
+```csharp
     var variable =Dynamic.InvokeConvert(target, typeof(int));
     //Language Equivalent
     int variable = target;
 ```
 
 Example:
-```
+```csharp
    var variable =Dynamic.InvokeConvert(target, typeof(int), explicit:true);
    //Language Equivalent
    var variable =(int)target;
@@ -34,7 +34,7 @@ Given a type invoke constructor with args.
   * _Speed:_ **2x** faster than `Activator.CreateInstance(Type type, params object[] args)`
 
 Example:
-```
+```csharp
     var variable = Dynamic.InvokeConstructor(typeof(DateTime), 2012, 1, 1);
     //Language Equivalent
     var variable = new DateTime(2012, 1, 1);
@@ -45,7 +45,7 @@ Example:
 Given a target and a property name get the value.
 
 Example:
-```
+```csharp
     var variable = Dynamic.InvokeGet(target, "InputEncoding");
     //Language Equivalent
     var variable = target.InputEncoding;
@@ -56,7 +56,7 @@ Example:
 Given a target and a property name set the value. returns value.
 
 Example:
-```
+```csharp
     Dynamic.InvokeSet(target, "InputEncoding", Encoding.ASCII);
     //Language Equivalent
     target.InputEncoding = Encoding.ASCII;
@@ -67,7 +67,7 @@ Example:
 Given a target and index(es) get the value.
 
 Example:
-```
+```csharp
     var variable = Dynamic.InvokeGetIndex(target,3);
     //Language Equivalent
     var variable =target[3];
@@ -78,7 +78,7 @@ Example:
 Given a target and index(es) set the value.
 
 Example:
-```
+```csharp
     Dynamic.InvokeSetIndex(target,3,"foo");
     //Language Equivalent
     target[3]="foo";
@@ -90,7 +90,7 @@ Example:
 Given a target and a method name, call it and return the result.
 
 Example:
-```
+```csharp
   var relUri = Dynamic.InvokeMember(baseUri, "MakeRelativeUri", absUri);
    //Language Equivalent
   var relUri = baseUri.MakeRelative(absUri)
@@ -101,7 +101,7 @@ Example:
 Given a target and a method name of a method that returns void, call it. 
 
 Example:
-```
+```csharp
    Dynamic.InvokeMemberAction(list, "Reverse")
    //Language Equivalent
    list.Reverse();
@@ -111,7 +111,7 @@ Example:
 Given a target (delegate or invoke-able dynamic object) invokes it. Will not be as fast as `FastDynamicInvoke` off of the delegate, but more flexible in that it can use dynamic named arguments and invoke dynamic objects.
 
 Example:
-```
+```csharp
    var result = Dynamic.Invoke(func, 3, 2);
    //Language Equivalent
    var result = func(3,2);
@@ -121,7 +121,7 @@ Example:
 Same as `Dynamic.Invoke` however is necessary when the result needs to be discarded (i.e. void).
 
 Example:
-```
+```csharp
    Dynamic.InvokeAction(action, parm1, parm2);
    //Language Equivalent
    action(parm1, parm2);
@@ -131,7 +131,7 @@ Example:
 Works like `InvokeGet` however, allows you to pass in a chain of properties (`"Prop.NestedProp.NestedNestProp"`) and get the final result.
 
 Example:
-```
+```csharp
    var result =Dynamic.InvokeGetChain(target, "Prop1.Prop2.Prop3");
    //Language Equivalent
    var result = target.Prop1.Prop2.Prop3;
@@ -166,7 +166,7 @@ Get's member names of `IDynamicMetaObjectProviders` that provide that informatio
 
 There is a syntax for adding named argument information to the call. You wrap your arguments in an `new InvokeArg(string name, value)` it also has a delegate to clean up the syntax when hard coding
 
-```
+```csharp
          var arg = InvokeArg.Create;
 
          var tOut = Dynamic.InvokeMember(tTarget, "MyMethod", arg("two", tValue2), arg("one", tValue1));
@@ -176,7 +176,7 @@ There is a syntax for adding named argument information to the call. You wrap yo
 
 There is a syntax for adding generic argument type parameters when you need to specify them rather than letting them be inferred by wrapping you member name in an `new InvokeMemberName(string name, params Type[] genericArgs)`.
 
-```
+```csharp
          var name = InvokeMemberName.Create;
 
          var tOut = Dynamic.InvokeMember(tTarget, name("MyMethod", new[]{typeof(bool)}), tValue);
@@ -184,7 +184,7 @@ There is a syntax for adding generic argument type parameters when you need to s
 
 ## Static Methods/Properties ##
 
-```
+```csharp
          var staticContext = InvokeContext.CreateStatic ;
 
          var tOut = Dynamic.InvokeMember(staticContext(typeof(MyClass)), "MyMethod", tValue);
@@ -199,7 +199,7 @@ By `using Dynamitey` you get an extension method on `Delegate`, `object FastDyna
 
 Unfortunately there's no easy way to wrap this behavior but you can still use `Dynamitey`'s plumbing so that it is cached and performed efficiently.
 
-```
+```csharp
 
 /// <summary>
     /// Dynamic Delegates need to return object or void, first parameter should be a CallSite, second object, followed by the expected arguments
@@ -208,7 +208,7 @@ Unfortunately there's no easy way to wrap this behavior but you can still use `D
 ```
 
 ...
-```
+```csharp
 
            string tResult = String.Empty;
 
@@ -241,7 +241,7 @@ Unfortunately there's no easy way to wrap this behavior but you can still use `D
 
 That static Invoke methods use a hash table cache to reuse `CallSites` with the same signature. However you can gain significant performance if you have `CallSite` first and don't have to look them up in the table.  There is an `Invocation` class which is just an object form of the invoke apis and it has a companion version `CacheableInvocation` that in exchange for specifying the signature, it will store `CallSite` with the object producing potential performance gains in loops and such. 
 
-```
+```csharp
  
 public IEnumerable<dynamic> GetAllMethod(string methodName, object arg){
 
