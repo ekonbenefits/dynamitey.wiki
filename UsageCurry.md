@@ -1,13 +1,13 @@
-##Introduction##
+## Introduction ##
 
 `Dynamic.Curry(object target, int? totalArgCount =null)` and then `Dynamic.Curry(Delegate target)` because delegates will always know their argument count for currying. 
 
 If you are currying a _method_ or a _dynamic object_ you *need* to provide a `count` *or* it will assume the 2nd call is providing the last argument(s) and resolve the invocation at that point.
 
 
-##Function Currying ##
+## Function Currying ##
 
-####Dynamic Typing####
+#### Dynamic Typing ####
 
 ```csharp
 Func<int, int, int, int, int> tAdd = (x, y, z, bbq) => x + y + z +bbq;  //Original function
@@ -18,7 +18,7 @@ curry = curry(6);
 int result = curry(20); //35!
 ```
 
-####Static Typing####
+#### Static Typing ####
 
 ```csharp
 Func<int, int, int, int, int> add = (x, y, z, bbq) => x + y + z +bbq;  //Original function
@@ -76,7 +76,7 @@ var result = curryLast(20); //35!
 ```
 
 
-##Partial Apply##
+## Partial Apply ##
 
 Although the keyword is curry, it will work as a partial apply too
 ```csharp
