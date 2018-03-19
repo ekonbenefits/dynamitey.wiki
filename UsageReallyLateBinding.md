@@ -1,4 +1,4 @@
-#Introduction#
+# Introduction #
 
 Really late binding is describing calling a member when you only know the name at runtime(i.e. a string of the member name).
 
@@ -6,7 +6,7 @@ Dynamitey has several static methods for simplifying and efficiently doing reall
 
 _Note: references to relative speed of relate to .NET 4.5, older versions tested higher relative performance, but something was artificially slowing down reflection, now everything is equal or faster, but if you are interested in performance rather than just supporting reflection of dynamic objects, look into Open Source Projects [FasterReflect](https://fasterflect.codeplex.com/) or [Fast-Member](https://code.google.com/p/fast-member/) instead._
 
-#Basic#
+# Basic #
 
 ### `dynamic InvokeConvert(object target, Type type, bool explicit =false)` ###
 
@@ -162,7 +162,7 @@ Get's member names of `IDynamicMetaObjectProviders` that provide that informatio
 
 # Advanced #
 
-##Named/Optional Arguments##
+## Named/Optional Arguments ##
 
 There is a syntax for adding named argument information to the call. You wrap your arguments in an `new InvokeArg(string name, value)` it also has a delegate to clean up the syntax when hard coding
 
@@ -172,7 +172,7 @@ There is a syntax for adding named argument information to the call. You wrap yo
          var tOut = Dynamic.InvokeMember(tTarget, "MyMethod", arg("two", tValue2), arg("one", tValue1));
 ```
 
-##Generic Method Type Arguments##
+## Generic Method Type Arguments ##
 
 There is a syntax for adding generic argument type parameters when you need to specify them rather than letting them be inferred by wrapping you member name in an `new InvokeMemberName(string name, params Type[] genericArgs)`.
 
@@ -189,13 +189,13 @@ There is a syntax for adding generic argument type parameters when you need to s
 
          var tOut = Dynamic.InvokeMember(staticContext(typeof(MyClass)), "MyMethod", tValue);
 ```
-##Unknown Delegates##
+## Unknown Delegates ##
 
 By `using Dynamitey` you get an extension method on `Delegate`, `object FastDynamicInvoke(this Delegate del, params object[] args)` this works exactly like the built in method `DynamicInvoke` except it uses the DLR for a dramatic speed increase.
 
   * _Speed:_ *3-5x* faster than `DynamicInvoke`.
 
-##Really Late binding arguments with ref/out arguments etc.##
+## Really Late binding arguments with ref/out arguments etc. ##
 
 Unfortunately there's no easy way to wrap this behavior but you can still use `Dynamitey`'s plumbing so that it is cached and performed efficiently.
 
@@ -237,7 +237,7 @@ Unfortunately there's no easy way to wrap this behavior but you can still use `D
 ```
 
 
-##Custom Cacheable##
+## Custom Cacheable ##
 
 That static Invoke methods use a hash table cache to reuse `CallSites` with the same signature. However you can gain significant performance if you have `CallSite` first and don't have to look them up in the table.  There is an `Invocation` class which is just an object form of the invoke apis and it has a companion version `CacheableInvocation` that in exchange for specifying the signature, it will store `CallSite` with the object producing potential performance gains in loops and such. 
 
