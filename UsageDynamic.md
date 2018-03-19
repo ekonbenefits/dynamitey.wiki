@@ -23,11 +23,11 @@ See [[LateType]]
 
 Subclass of `ImpromptuForwarder`. If `ActLike` is used will coerce result to interface. Works great with anonymous types.
 
-### `DynamicObjects.Recorder`###
+### `DynamicObjects.Recorder` ###
 
 Records dynamic invocations on to the recorder and can play back invocations on other objects.
 
-### `DynamicObjects.Mimic`###
+### `DynamicObjects.Mimic` ###
 
 Always returns something you want or returns something with the property you want.
 
