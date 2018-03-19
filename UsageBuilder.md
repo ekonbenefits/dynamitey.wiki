@@ -14,7 +14,7 @@ If you are familiar with the [Clay](http://clay.codeplex.com/) Project they have
 
 But a clay object uses a lot of Inversion of Control— you can change it's behavior entirely by plugging in different behaviors,but this flexibility comes with a cost that you may not need to be paying for just a plain old prototype object.
 
-#Typical `Builder` #
+# Typical `Builder` #
 
 if you included `Dynamitey` you can do the same thing
 
@@ -74,11 +74,11 @@ Since `DynamicObjects.Builder` can work with any object it even can produce the 
 Not pretty but you can encapsulate the creation of the New variable and it makes it easy to switch between what prototype object you need.
 
 
-#Simplified `DynamicObjects.Builder` #
+# Simplified `DynamicObjects.Builder` #
  
 The above `Builder.New<Type>` syntax to create the builder has a lot of flexibility but you have to create it first before you can use the constructing method. If you want a quicker simplified inline syntax and don't need configuration than you can use `Build<Type>.NewObject` instead.
 
-#Advanced `DynamicObjects.Builder`#
+# Advanced `DynamicObjects.Builder` #
 
 The builder can actually setup multiple kinds of builders based on name.
 
@@ -109,7 +109,7 @@ The builder can actually setup multiple kinds of builders based on name.
       );
 
 ```
-#Inline Lambda#
+# Inline Lambda #
 
 If you need to inline a lamba you can always do `new Func<T>(lambda)` or `new Action<T>(lambda)`. `Dynamitey` has an alternative form that can be used interchangeably.  
 
