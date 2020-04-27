@@ -1,4 +1,4 @@
-##Ex1 Loading a type that is not explicitly bound:
+## Ex1 Loading a type that is not explicitly bound:
 
 ```
 
